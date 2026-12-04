@@ -215,11 +215,11 @@ function openStory(s){S=s;L=s.lines;const c=s.cast||["mia","jake"];cast(c[0],c[1
  $("app").classList.remove("home");$("you").style.display="none";$("prog").style.width="0";
  i=P[s.id]||0;if(i>=L.length)i=0;const s0=i;$("nx").textContent=s0>0?"Continue (line "+(s0+1)+")":"Start";
  $("nx").onclick=()=>{$("nx").onclick=()=>{if(i>=L.length)show(0);else show(i+1)};show(s0)}}
-function pick(s){if(s.lines)return openStory(s);fetch(s.file).then(r=>r.json()).then(j=>{Object.assign(s,j);openStory(s)}).catch(()=>alert("Story load nahi hui. Internet check karo."))}
+function pick(s){if(s.lines)return openStory(s);fetch(s.file,{cache:"no-store"}).then(r=>r.json()).then(j=>{Object.assign(s,j);openStory(s)}).catch(()=>alert("Story load nahi hui. Internet check karo."))}
 function goHome(){speechSynthesis.cancel();tok++;stopTalk();$("app").classList.add("home");$("ttl").textContent="Lisa English";
  $("home").innerHTML="<p><b>Story chuno:</b></p>";ST.forEach(s=>{const d=document.createElement("div");d.className="card";d.innerHTML="<b>"+s.title+"</b><small>"+(s.desc||"")+(P[s.id]?" • Line "+(P[s.id]+1)+" se jari":"")+"</small>";d.onclick=()=>pick(s);$("home").appendChild(d)})}
 $("bk").onclick=goHome;
-fetch("stories.json").then(r=>r.json()).then(a=>{ST=a.concat(STORIES)}).catch(()=>{}).then(goHome);
+fetch("stories.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{ST=a.concat(STORIES)}).catch(()=>{}).then(goHome);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
