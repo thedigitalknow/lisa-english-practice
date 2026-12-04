@@ -47,11 +47,15 @@ button.g{background:#666}button.on{background:#d98a00}
 #mbox{background:#fff;width:100%;max-width:480px;overflow:auto;padding:12px}
 .li{padding:7px;border-bottom:1px solid #eee;font-size:14px}.cur{background:#fff3b0}
 select{width:100%;font-size:14px;padding:6px;margin:4px 0}
+#home{display:none;flex:1;overflow:auto;padding:12px}
+.home #home{display:block}.home #stage,.home #bar,.home #prog,.home #bk{display:none}.home #you{display:none!important}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px #0003}.card b{display:block;font-size:16px}.card small{color:#666}
+#loc{position:absolute;top:8px;left:8px;z-index:8;font-size:12px;color:#fff;background:#000a;border-radius:9px;padding:2px 9px}
 </style>
 </head>
 <body>
-<div id="app">
- <div id="top"><button class="g" id="mb">☰</button><b id="ttl"></b><button class="g" id="hb">हिंदी</button><button class="g" id="sl">Slow</button></div>
+<div id="app" class="home">
+ <div id="top"><button class="g" id="bk">⬅</button><button class="g" id="mb">☰</button><b id="ttl"></b><button class="g" id="hb">हिंदी</button><button class="g" id="sl">Slow</button></div>
  <div id="prog"></div>
  <div id="stage">
   <svg id="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
@@ -76,8 +80,9 @@ select{width:100%;font-size:14px;padding:6px;margin:4px 0}
    <circle cx="200" cy="30" r="40" fill="url(#glow)"/><circle cx="300" cy="18" r="36" fill="url(#glow)"/><circle cx="110" cy="10" r="30" fill="url(#glow)"/>
    <rect x="304" y="134" width="96" height="46" fill="#6b4a2a"/><rect x="340" y="116" width="42" height="20" rx="2" fill="#b9bcc1"/><circle cx="372" cy="124" r="4" fill="#d44"/>
   </svg>
-  <div id="vig"></div><div id="table"></div>
+  <div id="vig"></div><div id="table"></div><div id="loc"></div>
  </div>
+ <div id="home"></div>
  <div id="you"><small>Aapki baari: ye line apne muh se bolo, phir Talk dabao</small><div id="yt"></div><i id="yh"></i></div>
  <div id="bar"><button class="g" id="pv">◀</button><button class="g" id="rp">🔊</button><button id="nx">Start</button></div>
 </div>
@@ -93,6 +98,10 @@ const C={
  lisa:{n:"Lisa",g:"f",p:1.2,r:1,sk1:"#fbd7b8",sk2:"#e8aa82",h1:"#b0703c",h2:"#6e3b1c",hl:"#e3a96a",iris:"#9a6a2a",lip:"#d9475f",top:"#5b86c0",top2:"#37598f",hs:"wavy",ob:"jacket",nk:1,ear:1},
  mia:{n:"Mia",g:"f",p:1.05,r:1.05,sk1:"#e9b88e",sk2:"#c58a60",h1:"#2a2a33",h2:"#0e0e14",hl:"#5a5a70",iris:"#3a2a1a",lip:"#c2506a",top:"#e8b83a",top2:"#c99a22",hs:"bob",ob:"jacket",glass:1,ear:1},
  jake:{n:"Jake",g:"m",p:0.85,r:1,sk1:"#f3c9a5",sk2:"#d49a72",h1:"#6a4526",h2:"#3a2410",hl:"#9a6e44",iris:"#3b5a3a",lip:"#c98578",top:"#4a8f4a",top2:"#2f6a2f",hs:"short",ob:"tee",m:1},
+ emma:{n:"Emma",g:"f",p:1.1,r:1,sk1:"#f7d3b5",sk2:"#e0a67e",h1:"#d9a441",h2:"#9a6a1c",hl:"#f3d27a",iris:"#3a6ea5",lip:"#d9546a",top:"#c0506a",top2:"#8e3350",hs:"wavy",ob:"jacket",ear:1},
+ nina:{n:"Nina",g:"f",p:1.15,r:1.05,sk1:"#d8a47a",sk2:"#b07a50",h1:"#1a1a1f",h2:"#08080c",hl:"#4a4a60",iris:"#2a1a0a",lip:"#b83a58",top:"#7a4fb0",top2:"#553580",hs:"bob",ob:"jacket",ear:1},
+ ryan:{n:"Ryan",g:"m",p:0.8,r:1,sk1:"#e0b08a",sk2:"#b9825a",h1:"#2b1c12",h2:"#120a05",hl:"#5a4030",iris:"#3a2a1a",lip:"#b9786c",top:"#555e6e",top2:"#3a4150",hs:"short",ob:"tee",m:1},
+ tom:{n:"Tom",g:"m",p:0.75,r:0.95,sk1:"#f3c9a5",sk2:"#d49a72",h1:"#9a9a9a",h2:"#6a6a6a",hl:"#c8c8c8",iris:"#3a5a7a",lip:"#c98578",top:"#a05a2a",top2:"#6e3b1c",hs:"short",ob:"tee",m:1,glass:1},
  you:{n:"You",g:"m",p:1,r:0.9}
 };
 const EM={
@@ -155,17 +164,19 @@ function svg(k){const c=C[k],p=k,H=`url(#${p}h)`,B="M18 260Q20 205 70 195L130 19
  <path d="M100 106Q95 120 103 122" stroke="#a0603a" stroke-opacity=".4" stroke-width="1.8" fill="none" stroke-linecap="round"/><g class="lp"></g></svg>`}
 
 // ===== STAGE =====
-const $=id=>document.getElementById(id),W={},ORD=[["mia","t1"],["lisa","c"],["jake","t2"]];
-ORD.forEach(([k,cl],n)=>{const d=document.createElement("div");d.className="w "+cl;d.style.animationDelay="-"+n*1.7+"s";
+const $=id=>document.getElementById(id),W={};
+function cast(l,r){document.querySelectorAll(".w").forEach(e=>e.remove());for(const k in W)delete W[k];
+ [[l,"t1"],["lisa","c"],[r,"t2"]].forEach(([k,cl],n)=>{const d=document.createElement("div");d.className="w "+cl;d.style.animationDelay="-"+n*1.7+"s";
  d.innerHTML=svg(k)+`<div class="bub"></div><div class="nm">${C[k].n}</div>`;$("stage").insertBefore(d,$("vig"));W[k]=d});
+ for(const k in W)setEmo(k,"normal")}
 function setEmo(k,e){const m=EM[e]||EM.normal,w=W[k];if(!w)return;w.querySelector(".bl").setAttribute("d",m.bl);w.querySelector(".br").setAttribute("d",m.br);w.querySelector(".lp").innerHTML=lips(m.s,C[k].lip);w.classList.toggle("op",e==="surprised")}
-for(const k in W)setEmo(k,"normal");
+cast("mia","jake");
 
 // ===== VOICE =====
 let voices=[],tok=0,slow=false,showH=false,i=0;const V={};
-const S=STORIES[0],L=S.lines;
-try{const d=JSON.parse(localStorage.getItem("lisaF")||"{}");Object.assign(V,d.V||{});i=d.i||0}catch(e){}
-const save=()=>{try{localStorage.setItem("lisaF",JSON.stringify({i,V}))}catch(e){}};
+let S=STORIES[0],L=S.lines,P={},ST=STORIES;STORIES[0].desc="Coffee shop: Lisa, Mia, Jake";
+try{const d=JSON.parse(localStorage.getItem("lisaF")||"{}");Object.assign(V,d.V||{});P=d.P||{};if(d.i&&!P.mon)P.mon=d.i}catch(e){}
+const save=()=>{try{localStorage.setItem("lisaF",JSON.stringify({P,V}))}catch(e){}};
 function guess(id){const f=/female|zira|samantha|karen|victoria|aria|jenny|susan|moira|fiona|tessa|libby|emma/i,m=/male|david|daniel|alex|mark|guy|fred|ryan|james|george/i,g=C[id].g,n=Object.keys(C).indexOf(id);
  const l=voices.filter(v=>g==="f"?f.test(v.name):(!f.test(v.name)&&m.test(v.name)));return(l.length?l[n%l.length]:voices[n%(voices.length||1)]||{}).voiceURI}
 function stopTalk(){for(const k in W)W[k].classList.remove("talk")}
@@ -183,26 +194,32 @@ speechSynthesis.onvoiceschanged=lv;lv();
 function show(n,say=true){
  if(n<0)n=0;stopTalk();speechSynthesis.cancel();tok++;
  for(const k in W){W[k].classList.remove("act");W[k].querySelector(".bub").innerHTML="";setEmo(k,"normal")}
- if(n>=L.length){i=L.length;$("you").style.display="none";W.lisa.classList.add("act");W.lisa.querySelector(".bub").innerHTML="The End! 🎉 Great job!";$("nx").textContent="Start again";save();return}
- i=n;save();const d=L[n],you=d.w==="you";
+ if(n>=L.length){i=L.length;P[S.id]=i;$("you").style.display="none";W.lisa.classList.add("act");W.lisa.querySelector(".bub").innerHTML="The End! 🎉 Great job!";$("nx").textContent="Start again";save();return}
+ i=n;P[S.id]=n;save();const d=L[n],you=d.w==="you";
  $("prog").style.width=((n+1)/L.length*100)+"%";$("you").style.display=you?"block":"none";
  $("nx").textContent=you?"Talk ✔ (bol diya)":"Next ▶";
  if(you){$("yt").textContent=d.t;$("yh").textContent=d.h;W.lisa.classList.add("act");setEmo("lisa","happy")}
  else{const w=W[d.w];w.classList.add("act");setEmo(d.w,d.e||"normal");w.querySelector(".bub").innerHTML=d.t+"<i>"+d.h+"</i>";if(say)speak(d.w,d.t,d.e)}
 }
-$("ttl").textContent=S.title;
 $("hb").onclick=()=>{showH=!showH;$("app").classList.toggle("H",showH);$("hb").classList.toggle("on",showH)};
 $("sl").onclick=()=>{slow=!slow;$("sl").classList.toggle("on",slow)};
 $("pv").onclick=()=>show(i>=L.length?L.length-1:i-1);
 $("rp").onclick=()=>{if(i<L.length){const d=L[i];speak(d.w==="you"?"you":d.w,d.t,d.e)}};
 $("cl").onclick=()=>$("menu").style.display="none";
-$("fresh").onclick=()=>{$("menu").style.display="none";show(0)};
-$("mb").onclick=()=>{$("list").innerHTML="";L.forEach((d,n)=>{const e=document.createElement("div");e.className="li"+(n===i?" cur":"");e.textContent=C[d.w].n+": "+d.t;e.onclick=()=>{$("menu").style.display="none";show(n)};$("list").appendChild(e)});
- $("vs").innerHTML="";["lisa","mia","jake"].forEach(id=>{const s=document.createElement("select");voices.forEach(v=>s.add(new Option(C[id].n+": "+v.name,v.voiceURI)));s.value=V[id]||guess(id);s.onchange=()=>{V[id]=s.value;save();speak(id,"Hi, I'm "+C[id].n+".","normal")};$("vs").appendChild(s)});
+$("fresh").onclick=()=>{$("menu").style.display="none";if(!$("app").classList.contains("home"))show(0)};
+$("mb").onclick=()=>{$("list").innerHTML="";if(!$("app").classList.contains("home"))L.forEach((d,n)=>{const e=document.createElement("div");e.className="li"+(n===i?" cur":"");e.textContent=C[d.w].n+": "+d.t;e.onclick=()=>{$("menu").style.display="none";show(n)};$("list").appendChild(e)});
+ $("vs").innerHTML="";Object.keys(C).filter(k=>k!="you").forEach(id=>{const s=document.createElement("select");voices.forEach(v=>s.add(new Option(C[id].n+": "+v.name,v.voiceURI)));s.value=V[id]||guess(id);s.onchange=()=>{V[id]=s.value;save();speak(id,"Hi, I'm "+C[id].n+".","normal")};$("vs").appendChild(s)});
  $("menu").style.display="flex"};
-const s0=Math.min(i,L.length-1);
-$("nx").textContent=s0>0?"Continue (line "+(s0+1)+")":"Start";
-$("nx").onclick=()=>{$("nx").onclick=()=>{if(i>=L.length)show(0);else show(i+1)};show(s0)};
+function openStory(s){S=s;L=s.lines;const c=s.cast||["mia","jake"];cast(c[0],c[1]);$("ttl").textContent=s.title;
+ $("bg").style.filter="blur(.7px) hue-rotate("+(s.hue||0)+"deg)";$("loc").textContent="📍 "+(s.loc||"Coffee shop");
+ $("app").classList.remove("home");$("you").style.display="none";$("prog").style.width="0";
+ i=P[s.id]||0;if(i>=L.length)i=0;const s0=i;$("nx").textContent=s0>0?"Continue (line "+(s0+1)+")":"Start";
+ $("nx").onclick=()=>{$("nx").onclick=()=>{if(i>=L.length)show(0);else show(i+1)};show(s0)}}
+function pick(s){if(s.lines)return openStory(s);fetch(s.file).then(r=>r.json()).then(j=>{Object.assign(s,j);openStory(s)}).catch(()=>alert("Story load nahi hui. Internet check karo."))}
+function goHome(){speechSynthesis.cancel();tok++;stopTalk();$("app").classList.add("home");$("ttl").textContent="Lisa English";
+ $("home").innerHTML="<p><b>Story chuno:</b></p>";ST.forEach(s=>{const d=document.createElement("div");d.className="card";d.innerHTML="<b>"+s.title+"</b><small>"+(s.desc||"")+(P[s.id]?" • Line "+(P[s.id]+1)+" se jari":"")+"</small>";d.onclick=()=>pick(s);$("home").appendChild(d)})}
+$("bk").onclick=goHome;
+fetch("stories.json").then(r=>r.json()).then(a=>{ST=a.concat(STORIES)}).catch(()=>{}).then(goHome);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
