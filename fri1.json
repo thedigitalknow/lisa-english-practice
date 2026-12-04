@@ -1,0 +1,142 @@
+{
+"cast": [
+"emma",
+"tom"
+],
+"loc": "Lisa's College",
+"hue": -25,
+"lines": [
+{
+"w": "lisa",
+"e": "happy",
+"t": "K.T, wait! I forgot my book at college. Can you come with me? It's close.",
+"h": "K.T, रुको! मैं अपनी किताब कॉलेज में भूल गई। क्या तुम मेरे साथ आओगे? ये पास में है।"
+},
+{
+"w": "you",
+"t": "Sure, let's go together.",
+"h": "ज़रूर, साथ चलते हैं।"
+},
+{
+"w": "lisa",
+"t": "Thank you! I left it in the library yesterday. I was so tired.",
+"h": "शुक्रिया! मैं उसे कल लाइब्रेरी में छोड़ आई थी। मैं बहुत थकी हुई थी।"
+},
+{
+"w": "lisa",
+"t": "Look, this is my college. That big building is the library.",
+"h": "देखो, ये मेरा कॉलेज है। वो बड़ी इमारत लाइब्रेरी है।"
+},
+{
+"w": "emma",
+"e": "happy",
+"t": "Lisa! What are you doing here on a Friday?",
+"h": "लिसा! तुम शुक्रवार को यहाँ क्या कर रही हो?"
+},
+{
+"w": "lisa",
+"t": "Hi, Emma! I forgot my book. This is my friend, K.T.",
+"h": "हाय, एम्मा! मैं अपनी किताब भूल गई। ये मेरा दोस्त K.T है।"
+},
+{
+"w": "emma",
+"t": "Hi, K.T! Are you a student here too?",
+"h": "हाय, K.T! क्या तुम भी यहाँ के छात्र हो?"
+},
+{
+"w": "you",
+"t": "No, I'm just visiting today.",
+"h": "नहीं, मैं आज बस घूमने आया हूँ।"
+},
+{
+"w": "emma",
+"t": "Oh, nice! Lisa, which book did you forget?",
+"h": "ओह, अच्छा! लिसा, तुम कौन सी किताब भूली?"
+},
+{
+"w": "lisa",
+"t": "My history book. I have a test on Monday, so I really need it.",
+"h": "मेरी इतिहास की किताब। सोमवार को मेरा टेस्ट है, इसलिए मुझे वो सच में चाहिए।"
+},
+{
+"w": "emma",
+"t": "Don't worry. Professor Tom is in the library. Ask him.",
+"h": "चिंता मत करो। प्रोफेसर टॉम लाइब्रेरी में हैं। उनसे पूछ लो।"
+},
+{
+"w": "lisa",
+"t": "K.T, you ask him. Say, \"Excuse me, did you see a history book?\"",
+"h": "K.T, तुम पूछो। कहो, \"Excuse me, did you see a history book?\""
+},
+{
+"w": "tom",
+"t": "Hello! Can I help you?",
+"h": "नमस्ते! क्या मैं आपकी मदद कर सकता हूँ?"
+},
+{
+"w": "you",
+"t": "Excuse me, did you see a history book?",
+"h": "सुनिए, क्या आपने इतिहास की कोई किताब देखी?"
+},
+{
+"w": "tom",
+"e": "think",
+"t": "Hmm, what color is it?",
+"h": "हम्म, वो किस रंग की है?"
+},
+{
+"w": "lisa",
+"t": "It's blue, with a small tree on the cover.",
+"h": "वो नीली है, कवर पर एक छोटा पेड़ बना है।"
+},
+{
+"w": "tom",
+"e": "happy",
+"t": "Yes! Someone gave it to me this morning. Here you go.",
+"h": "हाँ! किसी ने आज सुबह मुझे दी थी। ये लो।"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Oh, thank you so much, Professor Tom!",
+"h": "ओह, बहुत-बहुत शुक्रिया, प्रोफेसर टॉम!"
+},
+{
+"w": "tom",
+"t": "You're welcome. Please keep your things with you next time.",
+"h": "कोई बात नहीं। अगली बार अपना सामान अपने साथ रखना।"
+},
+{
+"w": "emma",
+"t": "K.T, you helped a lot. How do you say thank you in your language?",
+"h": "K.T, तुमने बहुत मदद की। तुम्हारी भाषा में thank you कैसे कहते हैं?"
+},
+{
+"w": "you",
+"t": "We say \"dhanyavaad\".",
+"h": "हम \"धन्यवाद\" कहते हैं।"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Dhanyavaad! I love that word. Now let's get some lunch. I'm hungry!",
+"h": "धन्यवाद! मुझे ये शब्द पसंद है। अब चलो लंच करते हैं। मुझे भूख लगी है!"
+},
+{
+"w": "emma",
+"t": "Can I come too? I'm free now.",
+"h": "क्या मैं भी आ सकती हूँ? मैं अभी खाली हूँ।"
+},
+{
+"w": "you",
+"t": "Of course, come with us!",
+"h": "बिल्कुल, हमारे साथ आओ!"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Great! Let's go. Bye, Professor Tom!",
+"h": "बढ़िया! चलो। बाय, प्रोफेसर टॉम!"
+}
+]
+}
