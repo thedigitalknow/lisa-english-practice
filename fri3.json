@@ -1,0 +1,160 @@
+{
+"cast": [
+"mia",
+"tom"
+],
+"loc": "Tom's Pizza Place",
+"hue": -60,
+"lines": [
+{
+"w": "lisa",
+"e": "happy",
+"t": "Here it is, K.T! My favorite pizza place. It smells so good!",
+"h": "ये रहा, K.T! मेरी पसंदीदा पिज़्ज़ा की जगह। यहाँ कितनी अच्छी खुशबू आ रही है!"
+},
+{
+"w": "mia",
+"e": "happy",
+"t": "Hi, K.T! Lisa invited me too. I'm so hungry!",
+"h": "हाय, K.T! लिसा ने मुझे भी बुलाया था। मुझे बहुत भूख लगी है!"
+},
+{
+"w": "tom",
+"t": "Good evening! Welcome to Tom's Pizza. How many people?",
+"h": "शुभ संध्या! टॉम्स पिज़्ज़ा में स्वागत है। कितने लोग हैं?"
+},
+{
+"w": "lisa",
+"t": "K.T, you answer. Say, \"Three people, please.\"",
+"h": "K.T, तुम जवाब दो। कहो, \"Three people, please.\""
+},
+{
+"w": "you",
+"t": "Three people, please.",
+"h": "तीन लोग, प्लीज़।"
+},
+{
+"w": "tom",
+"t": "Perfect. Follow me. Here is your table. I'll bring the menus.",
+"h": "बढ़िया। मेरे साथ आइए। ये आपकी टेबल है। मैं मेन्यू लाता हूँ।"
+},
+{
+"w": "mia",
+"t": "I always get a cheese pizza. It's simple and delicious.",
+"h": "मैं हमेशा चीज़ पिज़्ज़ा लेती हूँ। ये सादा और स्वादिष्ट होता है।"
+},
+{
+"w": "lisa",
+"t": "I love pepperoni. It's a little spicy. What about you, K.T? Do you like spicy food?",
+"h": "मुझे पेपरोनी पसंद है। ये थोड़ी तीखी होती है। तुम्हारा क्या, K.T? क्या तुम्हें तीखा खाना पसंद है?"
+},
+{
+"w": "you",
+"t": "Yes, I like spicy food.",
+"h": "हाँ, मुझे तीखा खाना पसंद है।"
+},
+{
+"w": "mia",
+"t": "Then try the pepperoni with Lisa. We can share.",
+"h": "तो लिसा के साथ पेपरोनी ट्राई करो। हम बाँट सकते हैं।"
+},
+{
+"w": "tom",
+"t": "Are you ready to order?",
+"h": "क्या आप ऑर्डर देने के लिए तैयार हैं?"
+},
+{
+"w": "lisa",
+"t": "Yes. One large pepperoni pizza and one small cheese pizza, please.",
+"h": "हाँ। एक बड़ा पेपरोनी पिज़्ज़ा और एक छोटा चीज़ पिज़्ज़ा, प्लीज़।"
+},
+{
+"w": "tom",
+"t": "Anything to drink?",
+"h": "पीने के लिए कुछ?"
+},
+{
+"w": "mia",
+"t": "A lemonade for me, please.",
+"h": "मेरे लिए एक लेमोनेड, प्लीज़।"
+},
+{
+"w": "lisa",
+"t": "Water for me. K.T, what would you like to drink?",
+"h": "मेरे लिए पानी। K.T, तुम क्या पीना चाहोगे?"
+},
+{
+"w": "you",
+"t": "I'd like an orange juice, please.",
+"h": "मैं एक ऑरेंज जूस लूँगा, प्लीज़।"
+},
+{
+"w": "tom",
+"t": "Great. Your pizza will be ready in fifteen minutes.",
+"h": "बढ़िया। आपका पिज़्ज़ा पंद्रह मिनट में तैयार हो जाएगा।"
+},
+{
+"w": "mia",
+"t": "While we wait, K.T, tell us about your day. What did you do today?",
+"h": "जब तक इंतज़ार करते हैं, K.T, अपना दिन बताओ। तुमने आज क्या किया?"
+},
+{
+"w": "you",
+"t": "I went to Lisa's college and I went to the mall.",
+"h": "मैं लिसा के कॉलेज गया और मैं मॉल गया।"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Yes! And you helped me find my book. Thank you again.",
+"h": "हाँ! और तुमने मेरी किताब ढूँढने में मदद की। फिर से शुक्रिया।"
+},
+{
+"w": "mia",
+"t": "Wow, a busy day! What was the best part?",
+"h": "वाह, व्यस्त दिन! सबसे अच्छा हिस्सा कौन सा था?"
+},
+{
+"w": "you",
+"t": "The best part was meeting you all.",
+"h": "सबसे अच्छा हिस्सा आप सबसे मिलना था।"
+},
+{
+"w": "tom",
+"e": "happy",
+"t": "Here is your pizza. Careful, the plate is hot!",
+"h": "ये आपका पिज़्ज़ा है। संभलकर, प्लेट गरम है!"
+},
+{
+"w": "lisa",
+"t": "Mmm, it smells amazing. K.T, how is it?",
+"h": "ममम, इसकी खुशबू कमाल है। K.T, कैसा है?"
+},
+{
+"w": "you",
+"t": "It's delicious. Thank you for inviting me.",
+"h": "ये बहुत स्वादिष्ट है। मुझे बुलाने के लिए शुक्रिया।"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Anytime! Tomorrow we have another plan. Get some rest, okay?",
+"h": "कभी भी! कल हमारा एक और प्लान है। थोड़ा आराम कर लेना, ठीक है?"
+},
+{
+"w": "tom",
+"t": "Can I get you anything else? Maybe some dessert?",
+"h": "क्या मैं आपके लिए कुछ और ला सकता हूँ? शायद कुछ मीठा?"
+},
+{
+"w": "you",
+"t": "No, thank you. The bill, please.",
+"h": "नहीं, शुक्रिया। बिल, प्लीज़।"
+},
+{
+"w": "tom",
+"t": "Sure. I'll bring it right away.",
+"h": "ज़रूर। मैं अभी लाता हूँ।"
+}
+]
+}

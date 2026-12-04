@@ -1,0 +1,163 @@
+{
+"cast": [
+"nina",
+"ryan"
+],
+"loc": "City Mall",
+"hue": 40,
+"lines": [
+{
+"w": "lisa",
+"e": "happy",
+"t": "K.T, I need a new jacket for the weekend. Let's go to the mall!",
+"h": "K.T, मुझे वीकेंड के लिए एक नई जैकेट चाहिए। चलो मॉल चलते हैं!"
+},
+{
+"w": "you",
+"t": "Okay, I'd like to see the mall.",
+"h": "ठीक है, मैं मॉल देखना चाहूँगा।"
+},
+{
+"w": "nina",
+"e": "happy",
+"t": "Lisa! K.T! Over here! I've been waiting for ten minutes.",
+"h": "लिसा! K.T! इधर! मैं दस मिनट से इंतज़ार कर रही हूँ।"
+},
+{
+"w": "lisa",
+"t": "Sorry, Nina! The traffic was terrible. This is K.T, my new friend.",
+"h": "सॉरी, निना! ट्रैफिक बहुत खराब था। ये K.T है, मेरा नया दोस्त।"
+},
+{
+"w": "nina",
+"t": "Nice to meet you, K.T. Do you like shopping?",
+"h": "तुमसे मिलकर अच्छा लगा, K.T। क्या तुम्हें शॉपिंग पसंद है?"
+},
+{
+"w": "you",
+"t": "Yes, I like shopping, but not for a long time.",
+"h": "हाँ, मुझे शॉपिंग पसंद है, पर ज़्यादा देर तक नहीं।"
+},
+{
+"w": "nina",
+"e": "happy",
+"t": "Ha! Same here. Lisa can shop for hours.",
+"h": "हा! मेरा भी यही हाल है। लिसा तो घंटों शॉपिंग कर सकती है।"
+},
+{
+"w": "lisa",
+"t": "Look at this store. The jackets are on sale today.",
+"h": "इस दुकान को देखो। आज जैकेट सेल पर हैं।"
+},
+{
+"w": "ryan",
+"e": "happy",
+"t": "Hi there! Welcome to our store. Are you looking for something special?",
+"h": "हाय! हमारी दुकान में स्वागत है। क्या आप कुछ खास ढूँढ रहे हैं?"
+},
+{
+"w": "lisa",
+"t": "Yes, I'm looking for a warm black jacket in size medium.",
+"h": "हाँ, मैं मीडियम साइज़ की एक गरम काली जैकेट ढूँढ रही हूँ।"
+},
+{
+"w": "ryan",
+"t": "We have this one. Would you like to try it on?",
+"h": "हमारे पास ये वाली है। क्या आप इसे पहनकर देखना चाहेंगी?"
+},
+{
+"w": "lisa",
+"t": "Yes, please. K.T, ask him where the fitting room is.",
+"h": "हाँ, प्लीज़। K.T, उनसे पूछो कि ट्रायल रूम कहाँ है।"
+},
+{
+"w": "you",
+"t": "Excuse me, where is the fitting room?",
+"h": "सुनिए, ट्रायल रूम कहाँ है?"
+},
+{
+"w": "ryan",
+"t": "It's at the back, next to the shoes. Please follow me.",
+"h": "वो पीछे है, जूतों के पास। प्लीज़ मेरे साथ आइए।"
+},
+{
+"w": "nina",
+"t": "While Lisa tries it on, look at these two scarves, K.T. Which color do you like more, red or blue?",
+"h": "जब तक लिसा ट्राई करती है, इन दो स्कार्फ़ को देखो, K.T। तुम्हें कौन सा रंग ज़्यादा पसंद है, लाल या नीला?"
+},
+{
+"w": "you",
+"t": "I like the blue one more.",
+"h": "मुझे नीला वाला ज़्यादा पसंद है।"
+},
+{
+"w": "nina",
+"t": "Good choice! Excuse me, Ryan, how much is this blue scarf?",
+"h": "अच्छा चुनाव! सुनिए, रायन, ये नीला स्कार्फ़ कितने का है?"
+},
+{
+"w": "ryan",
+"t": "It's fifteen dollars. And today it has a twenty percent discount.",
+"h": "ये पंद्रह डॉलर का है। और आज इस पर बीस प्रतिशत की छूट है।"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Guys, look! The jacket is a little big for me.",
+"h": "दोस्तों, देखो! जैकेट मेरे लिए थोड़ी बड़ी है।"
+},
+{
+"w": "ryan",
+"t": "No problem. I'll bring you a small size.",
+"h": "कोई बात नहीं। मैं आपके लिए स्मॉल साइज़ लाता हूँ।"
+},
+{
+"w": "lisa",
+"t": "K.T, does this color look good on me? Be honest.",
+"h": "K.T, क्या ये रंग मुझ पर अच्छा लग रहा है? सच बताना।"
+},
+{
+"w": "you",
+"t": "Yes, it looks very good on you.",
+"h": "हाँ, ये तुम पर बहुत अच्छा लग रहा है।"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Thank you! Okay, I'll take it. Can I pay by card?",
+"h": "शुक्रिया! ठीक है, मैं इसे ले लूँगी। क्या मैं कार्ड से पेमेंट कर सकती हूँ?"
+},
+{
+"w": "ryan",
+"t": "Of course. Cash or card, both are fine.",
+"h": "बिल्कुल। कैश या कार्ड, दोनों चलेंगे।"
+},
+{
+"w": "nina",
+"t": "K.T, do you want to buy the scarf? It's a nice gift for someone.",
+"h": "K.T, क्या तुम स्कार्फ़ खरीदना चाहोगे? किसी के लिए अच्छा तोहफ़ा है।"
+},
+{
+"w": "you",
+"t": "Yes, I'll take it, please.",
+"h": "हाँ, मैं इसे ले लूँगा, प्लीज़।"
+},
+{
+"w": "ryan",
+"e": "happy",
+"t": "Great! Thank you for shopping with us. Have a nice day!",
+"h": "बढ़िया! हमारे यहाँ से खरीदारी करने के लिए शुक्रिया। आपका दिन अच्छा रहे!"
+},
+{
+"w": "lisa",
+"e": "happy",
+"t": "Now I'm hungry again. Let's get pizza tonight, okay?",
+"h": "अब मुझे फिर भूख लग गई है। आज रात पिज़्ज़ा खाते हैं, ठीक है?"
+},
+{
+"w": "you",
+"t": "Sounds great. Let's go!",
+"h": "बहुत बढ़िया। चलो!"
+}
+]
+}
