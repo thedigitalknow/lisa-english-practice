@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisa English</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2b2b2b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#222;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;background:#faf7f2}
+#top{display:flex;gap:6px;padding:8px;background:#2b2b2b;color:#fff;align-items:center;font-size:13px}
+#top b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+button{font-size:15px;border:0;border-radius:10px;padding:10px 12px;background:#1f6f5c;color:#fff}
+button.g{background:#666}button.on{background:#d98a00}
+#prog{height:4px;background:#1f6f5c;width:0}
+#stage{position:relative;flex:1;min-height:260px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px}
+#bg,#vig{position:absolute;inset:0;width:100%;height:100%}
+#bg{filter:blur(.7px)}
+#vig{background:radial-gradient(ellipse at 50% 60%,#0000 50%,#0006 100%);pointer-events:none}
+#table{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#94623a,#5a371b);border-top:3px solid #b07a48;z-index:5}
+.w{position:relative;width:33%;margin:0 -6px;transition:transform .3s,opacity .3s,filter .3s;transform-origin:bottom;opacity:.8;filter:brightness(.88);animation:sway 5s ease-in-out infinite alternate}
+.w.c{width:37%;z-index:2}
+.w.act{transform:scale(1.1);opacity:1;filter:none;z-index:4}
+.w svg{width:100%;display:block}
+.t1 svg{transform:perspective(500px) rotateY(16deg)}.t2 svg{transform:perspective(500px) rotateY(-16deg)}
+.nm{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-index:7;font-size:11px;color:#fff;background:#000a;border-radius:9px;padding:1px 8px}
+.bub{display:none;position:absolute;bottom:94%;width:210px;background:#fff;border-radius:14px;padding:8px 10px;font-size:14px;line-height:1.3;box-shadow:0 3px 8px #0006;z-index:9;color:#222}
+.t1 .bub{left:0}.t2 .bub{right:0}.c .bub{left:50%;transform:translateX(-50%)}
+.bub i{display:none;font-style:normal;color:#1f6f5c;font-size:13px;margin-top:5px}
+.H .bub i{display:block}
+.act .bub{display:block}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.eyes{transform-box:fill-box;transform-origin:center}.op .eyes{transform:scale(1.1)}
+.mo{opacity:0}.talk .mo,.op .mo{opacity:1}
+.lo{transform-box:fill-box}.talk .lo{animation:yap .24s infinite alternate}.op .lo{transform:translateY(4.5px)}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes yap{from{transform:translateY(.5px)}to{transform:translateY(3.8px)}}
+@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg) translateY(-3px)}}
+#you{display:none;padding:10px 12px;background:#fff3b0}
+#you small{color:#a35a00;font-size:12px}#you div{font-size:19px;margin-top:3px}#you i{font-style:normal;color:#1f6f5c;font-size:14px;display:none}
+.H #you i{display:block}
+#bar{display:flex;gap:8px;padding:8px}#bar button{flex:1}#nx{flex:2!important}
+#menu{position:fixed;inset:0;background:#000b;display:none;justify-content:center;z-index:20}
+#mbox{background:#fff;width:100%;max-width:480px;overflow:auto;padding:12px}
+.li{padding:7px;border-bottom:1px solid #eee;font-size:14px}.cur{background:#fff3b0}
+select{width:100%;font-size:14px;padding:6px;margin:4px 0}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><button class="g" id="mb">☰</button><b id="ttl"></b><button class="g" id="hb">हिंदी</button><button class="g" id="sl">Slow</button></div>
+ <div id="prog"></div>
+ <div id="stage">
+  <svg id="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+   <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6cf"/><stop offset="1" stop-color="#d2ad82"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcaf2"/><stop offset="1" stop-color="#eaf6fd"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff0ad" stop-opacity=".95"/><stop offset="1" stop-color="#fff0ad" stop-opacity="0"/></radialGradient>
+    <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7350"/><stop offset="1" stop-color="#6d4c30"/></linearGradient>
+   </defs>
+   <rect width="400" height="300" fill="url(#wall)"/>
+   <rect y="172" width="400" height="128" fill="url(#flr)"/><rect y="172" width="400" height="5" fill="#5b4028"/>
+   <rect x="22" y="30" width="140" height="120" rx="4" fill="url(#sky)"/>
+   <g fill="#9bb0c2"><rect x="30" y="104" width="16" height="46"/><rect x="50" y="88" width="20" height="62"/><rect x="74" y="110" width="14" height="40"/><rect x="92" y="94" width="22" height="56"/><rect x="118" y="112" width="16" height="38"/></g>
+   <circle cx="142" cy="118" r="17" fill="#62a660"/><rect x="140" y="126" width="4" height="24" fill="#6b4a2a"/>
+   <rect x="22" y="30" width="140" height="120" rx="4" fill="none" stroke="#5b3d22" stroke-width="6"/><path d="M92 30V150M22 90H162" stroke="#5b3d22" stroke-width="4"/>
+   <path d="M162 40L250 172H190L162 100Z" fill="#fff" opacity=".13"/>
+   <rect x="250" y="30" width="124" height="88" rx="3" fill="#2a2a2a" stroke="#6b4a2a" stroke-width="4"/>
+   <text x="312" y="54" font-size="15" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">COFFEE</text>
+   <g fill="#fff" opacity=".72"><rect x="262" y="64" width="58" height="4"/><rect x="332" y="64" width="30" height="4"/><rect x="262" y="78" width="50" height="4"/><rect x="332" y="78" width="30" height="4"/><rect x="262" y="92" width="64" height="4"/><rect x="332" y="92" width="30" height="4"/></g>
+   <path d="M200 0V24M300 0V12M110 0V8" stroke="#333" stroke-width="1.5"/>
+   <g fill="#e8a63a"><path d="M188 24h24l-4-14h-16z"/><path d="M288 12h24l-4-12h-16z"/><path d="M98 8h24l-4-8h-16z"/></g>
+   <circle cx="200" cy="30" r="40" fill="url(#glow)"/><circle cx="300" cy="18" r="36" fill="url(#glow)"/><circle cx="110" cy="10" r="30" fill="url(#glow)"/>
+   <rect x="304" y="134" width="96" height="46" fill="#6b4a2a"/><rect x="340" y="116" width="42" height="20" rx="2" fill="#b9bcc1"/><circle cx="372" cy="124" r="4" fill="#d44"/>
+  </svg>
+  <div id="vig"></div><div id="table"></div>
+ </div>
+ <div id="you"><small>Aapki baari: ye line apne muh se bolo, phir Talk dabao</small><div id="yt"></div><i id="yh"></i></div>
+ <div id="bar"><button class="g" id="pv">◀</button><button class="g" id="rp">🔊</button><button id="nx">Start</button></div>
+</div>
+<div id="menu"><div id="mbox">
+ <button id="fresh">Fresh start</button> <button class="g" id="cl">Band karo</button>
+ <p><b>Dialogue par tap karo, wahin se shuru:</b></p><div id="list"></div>
+ <details><summary><b>Voice settings</b></summary><div id="vs"></div></details>
+</div></div>
+
+<script>
+// ===== CHARACTERS: look + voice (g: f/m, p: pitch, r: speed) =====
+const C={
+ lisa:{n:"Lisa",g:"f",p:1.2,r:1,sk1:"#fbd7b8",sk2:"#e8aa82",h1:"#b0703c",h2:"#6e3b1c",hl:"#e3a96a",iris:"#9a6a2a",lip:"#d9475f",top:"#5b86c0",top2:"#37598f",hs:"wavy",ob:"jacket",nk:1,ear:1},
+ mia:{n:"Mia",g:"f",p:1.05,r:1.05,sk1:"#e9b88e",sk2:"#c58a60",h1:"#2a2a33",h2:"#0e0e14",hl:"#5a5a70",iris:"#3a2a1a",lip:"#c2506a",top:"#e8b83a",top2:"#c99a22",hs:"bob",ob:"jacket",glass:1,ear:1},
+ jake:{n:"Jake",g:"m",p:0.85,r:1,sk1:"#f3c9a5",sk2:"#d49a72",h1:"#6a4526",h2:"#3a2410",hl:"#9a6e44",iris:"#3b5a3a",lip:"#c98578",top:"#4a8f4a",top2:"#2f6a2f",hs:"short",ob:"tee",m:1},
+ you:{n:"You",g:"m",p:1,r:0.9}
+};
+const EM={
+ normal:{bl:"M62 84Q78 78 94 83",br:"M106 83Q122 78 138 84",s:3},
+ happy:{bl:"M62 80Q78 72 94 79",br:"M106 79Q122 72 138 80",s:9,r:1.08,p:1.12},
+ surprised:{bl:"M62 74Q78 66 94 74",br:"M106 74Q122 66 138 74",s:0,r:1.12,p:1.15},
+ think:{bl:"M62 86Q78 82 94 86",br:"M106 76Q122 68 138 78",s:-1,r:.9,p:.95}
+};
+// ===== STORY (w: kaun, t: English, h: Hindi, e: emotion). Nayi lines yahin jodo =====
+const STORIES=[{id:"mon",title:"Monday: Coffee with Lisa",lines:[
+{w:"lisa",e:"happy",t:"Hi there! I'm Lisa. Welcome to our favorite coffee shop!",h:"नमस्ते! मैं लिसा हूँ। हमारी पसंदीदा कॉफ़ी शॉप में आपका स्वागत है!"},
+{w:"lisa",t:"Today I will call you K.T. That's your name in our story. Is that okay?",h:"आज मैं तुम्हें K.T बुलाऊँगी। हमारी कहानी में यही तुम्हारा नाम है। ठीक है?"},
+{w:"you",t:"Yes, I love it!",h:"हाँ, मुझे ये पसंद है!"},
+{w:"lisa",t:"These are my friends, Mia and Jake. Guys, this is K.T!",h:"ये मेरे दोस्त हैं, मिया और जेक। दोस्तों, ये K.T है!"},
+{w:"mia",e:"happy",t:"Hi, K.T! Nice to meet you. Please, sit with us.",h:"हाय K.T! तुमसे मिलकर अच्छा लगा। प्लीज़, हमारे साथ बैठो।"},
+{w:"you",t:"Nice to meet you too!",h:"तुमसे मिलकर मुझे भी अच्छा लगा!"},
+{w:"jake",t:"Welcome, K.T. Is this your first time here?",h:"स्वागत है, K.T। क्या तुम यहाँ पहली बार आए हो?"},
+{w:"you",t:"Yes, it's my first time here.",h:"हाँ, मैं यहाँ पहली बार आया हूँ।"},
+{w:"lisa",t:"Don't worry. We come here every weekend. I'll explain everything.",h:"चिंता मत करो। हम हर वीकेंड यहाँ आते हैं। मैं सब समझा दूँगी।"},
+{w:"lisa",t:"In the USA, people drink many types of coffee. An Americano is just espresso with hot water.",h:"अमेरिका में लोग कई तरह की कॉफ़ी पीते हैं। अमेरिकानो बस एस्प्रेसो और गरम पानी होता है।"},
+{w:"mia",t:"A latte has a lot of warm milk. It's soft and creamy. It's my favorite.",h:"लैटे में बहुत सारा गरम दूध होता है। ये मुलायम और मलाईदार होती है। ये मेरी पसंदीदा है।"},
+{w:"jake",t:"I like a cappuccino. It has milk foam on top. Sometimes I add a little sugar.",h:"मुझे कैपुचीनो पसंद है। उसके ऊपर दूध का झाग होता है। कभी-कभी मैं थोड़ी चीनी डालता हूँ।"},
+{w:"lisa",e:"happy",t:"And my favorite is an iced latte. I drink it even in winter!",h:"और मेरी पसंदीदा आइस्ड लैटे है। मैं उसे सर्दियों में भी पीती हूँ!"},
+{w:"mia",e:"happy",t:"You always say that, Lisa! It's way too cold for me.",h:"तुम हमेशा यही कहती हो, लिसा! वो मेरे लिए बहुत ठंडी है।"},
+{w:"lisa",t:"K.T, what do you usually drink in the morning? Tea or coffee?",h:"K.T, तुम सुबह आमतौर पर क्या पीते हो? चाय या कॉफ़ी?"},
+{w:"you",t:"I usually drink tea in the morning.",h:"मैं आमतौर पर सुबह चाय पीता हूँ।"},
+{w:"jake",t:"Oh, nice! Many people in the USA like tea too, especially iced tea in summer.",h:"अरे वाह! अमेरिका में भी बहुत लोगों को चाय पसंद है, खासकर गर्मियों में आइस्ड टी।"},
+{w:"lisa",t:"So, K.T, what would you like to order? A latte, maybe?",h:"तो K.T, तुम क्या ऑर्डर करोगे? शायद एक लैटे?"},
+{w:"you",t:"Yes, I'd like a latte, please.",h:"हाँ, मुझे एक लैटे चाहिए, प्लीज़।"},
+{w:"lisa",t:"Perfect! I'll order for everyone. Mia, a latte for you, right?",h:"बढ़िया! मैं सबके लिए ऑर्डर करती हूँ। मिया, तुम्हारे लिए लैटे, है ना?"},
+{w:"mia",t:"Yes, please! A medium latte.",h:"हाँ, प्लीज़! एक मीडियम लैटे।"},
+{w:"jake",t:"And a cappuccino for me. Thanks, Lisa!",h:"और मेरे लिए एक कैपुचीनो। शुक्रिया, लिसा!"},
+{w:"lisa",t:"Let's share one chocolate muffin too. Is that okay, K.T?",h:"एक चॉकलेट मफ़िन भी बाँटकर खाते हैं। ठीक है, K.T?"},
+{w:"you",t:"Sounds great. Thank you, Lisa!",h:"बहुत बढ़िया। धन्यवाद, लिसा!"},
+{w:"lisa",e:"happy",t:"You're welcome! Now let's make a plan. Do you want to walk in the park or go shopping?",h:"कोई बात नहीं! अब प्लान बनाते हैं। तुम पार्क में टहलना चाहोगे या शॉपिंग करने जाना चाहोगे?"},
+{w:"you",t:"I'd like to walk in the park.",h:"मैं पार्क में टहलना चाहूँगा।"},
+{w:"lisa",e:"happy",t:"Great idea! The weather is nice today. Let's finish our drinks and go!",h:"बढ़िया आइडिया! आज मौसम अच्छा है। चलो ड्रिंक्स खत्म करके चलते हैं!"}
+]}];
+
+// ===== FACE DRAWING =====
+function lips(s,col){const y=132-s;
+ return `<ellipse class="mo" cx="100" cy="${y+2}" rx="7.5" ry="3.6" fill="#4a1520"/><g class="up"><path d="M86 ${y}Q93 126 100 128Q107 126 114 ${y}Q100 ${y+3} 86 ${y}Z" fill="${col}"/></g><g class="lo"><path d="M86 ${y}Q100 ${y+15+s/2} 114 ${y}Q100 ${y+5} 86 ${y}Z" fill="${col}"/><path d="M93 ${y+7}Q100 ${y+9} 107 ${y+7}" stroke="#fff" stroke-width="1.3" opacity=".3" fill="none"/></g>`}
+function svg(k){const c=C[k],p=k,H=`url(#${p}h)`,B="M18 260Q20 205 70 195L130 195Q180 205 182 260Z";
+ const back=c.hs==="wavy"?`<path d="M44 100Q20 170 40 235Q62 250 70 205L130 205Q138 250 160 235Q180 170 156 100Z" fill="${H}"/>`:c.hs==="bob"?`<path d="M46 100Q34 172 56 180L144 180Q166 172 154 100Z" fill="${H}"/>`:"";
+ const front=c.hs==="wavy"?`<path d="M52 105Q44 34 100 28Q156 34 148 105Q128 60 100 60Q74 60 52 105Z" fill="${H}"/><path d="M50 100Q28 165 48 208Q62 172 62 112ZM150 100Q172 165 152 208Q138 172 138 112Z" fill="${H}"/><path d="M72 48Q86 38 104 38M58 124Q48 164 56 192M142 124Q152 164 144 192" stroke="${c.hl}" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>`
+  :c.hs==="bob"?`<path d="M52 102Q44 34 100 28Q156 34 148 102Q130 64 100 72Q70 64 52 102Z" fill="${H}"/><path d="M48 100Q38 152 58 182Q68 142 62 108ZM152 100Q162 152 142 182Q132 142 138 108Z" fill="${H}"/><path d="M70 44Q90 36 112 40" stroke="${c.hl}" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>`
+  :`<path d="M52 104Q42 34 100 28Q158 34 148 104Q140 66 100 62Q60 66 52 104Z" fill="${H}"/><path d="M74 44Q92 36 116 42" stroke="${c.hl}" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>`;
+ const body=c.ob==="tee"?`<path d="${B}" fill="url(#${p}t)"/><path d="M78 197Q100 222 122 197Z" fill="url(#${p}s)"/>`
+  :`<path d="${B}" fill="url(#${p}t)"/><path d="M74 197L100 232L126 197Z" fill="#fff"/><path d="M74 197L88 260M126 197L112 260" stroke="${c.top2}" stroke-width="3" fill="none"/>`+(c.nk?`<path d="M82 205Q100 226 118 205" stroke="#d4af37" stroke-width="2" fill="none"/>`:"");
+ const eyes=[78,122].map((x,i)=>`<ellipse cx="${x}" cy="102" rx="11.5" ry="8.5" fill="#fff"/><circle cx="${x}" cy="102" r="6.8" fill="url(#${p}i)"/><circle cx="${x}" cy="102" r="3.2" fill="#111"/><circle cx="${x-2.5}" cy="99" r="2.2" fill="#fff"/><circle cx="${x+2.8}" cy="104" r="1.1" fill="#fff" opacity=".8"/>`+(c.m?"":`<ellipse cx="${x}" cy="94" rx="12" ry="4" fill="${c.lip}" opacity=".16"/><path d="M${i?x+12.5:x-12.5} 102l${i?3:-3} -4" stroke="#161616" stroke-width="2.4" stroke-linecap="round"/>`)+`<path d="M${x-12.5} 102Q${x} 88 ${x+12.5} 102" stroke="#161616" stroke-width="3.2" fill="none" stroke-linecap="round"/>`).join("");
+ const gl=c.glass?`<circle cx="78" cy="102" r="17" fill="#fff" fill-opacity=".08" stroke="#3a3a42" stroke-width="2"/><circle cx="122" cy="102" r="17" fill="#fff" fill-opacity=".08" stroke="#3a3a42" stroke-width="2"/><path d="M95 100Q100 96 105 100" stroke="#3a3a42" stroke-width="2" fill="none"/>`:"";
+ const ear=c.ear?`<circle cx="54" cy="128" r="6" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="146" cy="128" r="6" fill="none" stroke="#d4af37" stroke-width="2"/>`:"";
+ return `<svg viewBox="0 0 200 260"><defs><radialGradient id="${p}s" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="${c.sk1}"/><stop offset="1" stop-color="${c.sk2}"/></radialGradient><linearGradient id="${p}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.h1}"/><stop offset="1" stop-color="${c.h2}"/></linearGradient><radialGradient id="${p}i"><stop offset="0" stop-color="${c.iris}"/><stop offset="1" stop-color="#2a1a0a"/></radialGradient><linearGradient id="${p}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.top}"/><stop offset="1" stop-color="${c.top2}"/></linearGradient></defs>
+ ${back}<path d="M84 150h32v52q-16 14-32 0z" fill="url(#${p}s)"/>${body}<ellipse cx="100" cy="166" rx="30" ry="9" fill="#000" opacity=".12"/>
+ <ellipse cx="54" cy="112" rx="6" ry="10" fill="url(#${p}s)"/><ellipse cx="146" cy="112" rx="6" ry="10" fill="url(#${p}s)"/>${ear}
+ <ellipse cx="100" cy="105" rx="46" ry="56" fill="url(#${p}s)"/>${front}
+ <ellipse cx="72" cy="124" rx="11" ry="6" fill="#ff6a7f" opacity="${c.m?.12:.24}"/><ellipse cx="128" cy="124" rx="11" ry="6" fill="#ff6a7f" opacity="${c.m?.12:.24}"/>
+ <g class="eyes"><g class="blink">${eyes}</g></g>${gl}
+ <path class="bl" d="" stroke="${c.h2}" stroke-width="${c.m?4.6:3.4}" fill="none" stroke-linecap="round"/><path class="br" d="" stroke="${c.h2}" stroke-width="${c.m?4.6:3.4}" fill="none" stroke-linecap="round"/>
+ <path d="M100 106Q95 120 103 122" stroke="#a0603a" stroke-opacity=".4" stroke-width="1.8" fill="none" stroke-linecap="round"/><g class="lp"></g></svg>`}
+
+// ===== STAGE =====
+const $=id=>document.getElementById(id),W={},ORD=[["mia","t1"],["lisa","c"],["jake","t2"]];
+ORD.forEach(([k,cl],n)=>{const d=document.createElement("div");d.className="w "+cl;d.style.animationDelay="-"+n*1.7+"s";
+ d.innerHTML=svg(k)+`<div class="bub"></div><div class="nm">${C[k].n}</div>`;$("stage").insertBefore(d,$("vig"));W[k]=d});
+function setEmo(k,e){const m=EM[e]||EM.normal,w=W[k];if(!w)return;w.querySelector(".bl").setAttribute("d",m.bl);w.querySelector(".br").setAttribute("d",m.br);w.querySelector(".lp").innerHTML=lips(m.s,C[k].lip);w.classList.toggle("op",e==="surprised")}
+for(const k in W)setEmo(k,"normal");
+
+// ===== VOICE =====
+let voices=[],tok=0,slow=false,showH=false,i=0;const V={};
+const S=STORIES[0],L=S.lines;
+try{const d=JSON.parse(localStorage.getItem("lisaF")||"{}");Object.assign(V,d.V||{});i=d.i||0}catch(e){}
+const save=()=>{try{localStorage.setItem("lisaF",JSON.stringify({i,V}))}catch(e){}};
+function guess(id){const f=/female|zira|samantha|karen|victoria|aria|jenny|susan|moira|fiona|tessa|libby|emma/i,m=/male|david|daniel|alex|mark|guy|fred|ryan|james|george/i,g=C[id].g,n=Object.keys(C).indexOf(id);
+ const l=voices.filter(v=>g==="f"?f.test(v.name):(!f.test(v.name)&&m.test(v.name)));return(l.length?l[n%l.length]:voices[n%(voices.length||1)]||{}).voiceURI}
+function stopTalk(){for(const k in W)W[k].classList.remove("talk")}
+function speak(id,text,e){speechSynthesis.cancel();const t=++tok,c=C[id],E=EM[e]||EM.normal;stopTalk();
+ const w=W[id];if(w)w.classList.add("talk");
+ const u=new SpeechSynthesisUtterance(text),v=voices.find(x=>x.voiceURI===(V[id]||guess(id)));
+ if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";
+ u.pitch=Math.min(2,c.p*(E.p||1));u.rate=Math.min(2,c.r*(E.r||1)*(slow?.75:1));
+ const end=()=>{if(t===tok)stopTalk()};u.onend=end;u.onerror=end;speechSynthesis.speak(u);
+ setTimeout(end,Math.max(2500,text.length*130/(u.rate)))}
+function lv(){voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+speechSynthesis.onvoiceschanged=lv;lv();
+
+// ===== STORY FLOW =====
+function show(n,say=true){
+ if(n<0)n=0;stopTalk();speechSynthesis.cancel();tok++;
+ for(const k in W){W[k].classList.remove("act");W[k].querySelector(".bub").innerHTML="";setEmo(k,"normal")}
+ if(n>=L.length){i=L.length;$("you").style.display="none";W.lisa.classList.add("act");W.lisa.querySelector(".bub").innerHTML="The End! 🎉 Great job!";$("nx").textContent="Start again";save();return}
+ i=n;save();const d=L[n],you=d.w==="you";
+ $("prog").style.width=((n+1)/L.length*100)+"%";$("you").style.display=you?"block":"none";
+ $("nx").textContent=you?"Talk ✔ (bol diya)":"Next ▶";
+ if(you){$("yt").textContent=d.t;$("yh").textContent=d.h;W.lisa.classList.add("act");setEmo("lisa","happy")}
+ else{const w=W[d.w];w.classList.add("act");setEmo(d.w,d.e||"normal");w.querySelector(".bub").innerHTML=d.t+"<i>"+d.h+"</i>";if(say)speak(d.w,d.t,d.e)}
+}
+$("ttl").textContent=S.title;
+$("hb").onclick=()=>{showH=!showH;$("app").classList.toggle("H",showH);$("hb").classList.toggle("on",showH)};
+$("sl").onclick=()=>{slow=!slow;$("sl").classList.toggle("on",slow)};
+$("pv").onclick=()=>show(i>=L.length?L.length-1:i-1);
+$("rp").onclick=()=>{if(i<L.length){const d=L[i];speak(d.w==="you"?"you":d.w,d.t,d.e)}};
+$("cl").onclick=()=>$("menu").style.display="none";
+$("fresh").onclick=()=>{$("menu").style.display="none";show(0)};
+$("mb").onclick=()=>{$("list").innerHTML="";L.forEach((d,n)=>{const e=document.createElement("div");e.className="li"+(n===i?" cur":"");e.textContent=C[d.w].n+": "+d.t;e.onclick=()=>{$("menu").style.display="none";show(n)};$("list").appendChild(e)});
+ $("vs").innerHTML="";["lisa","mia","jake"].forEach(id=>{const s=document.createElement("select");voices.forEach(v=>s.add(new Option(C[id].n+": "+v.name,v.voiceURI)));s.value=V[id]||guess(id);s.onchange=()=>{V[id]=s.value;save();speak(id,"Hi, I'm "+C[id].n+".","normal")};$("vs").appendChild(s)});
+ $("menu").style.display="flex"};
+const s0=Math.min(i,L.length-1);
+$("nx").textContent=s0>0?"Continue (line "+(s0+1)+")":"Start";
+$("nx").onclick=()=>{$("nx").onclick=()=>{if(i>=L.length)show(0);else show(i+1)};show(s0)};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
